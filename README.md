@@ -1,6 +1,6 @@
 # Código Base para TP AMIA
 
-**NOTA**: Las respuestas se encuentran en el mismo archivo `consigna.md` y el codigo en sus respectivos python files: qda.py contiene las soluciones de QDA normales y cholesky.py las que implementan el cholesky elegido.
+**NOTA**: Las respuestas se encuentran en el mismo archivo `consigna.md` y el código en sus respectivos python files: `qda.py` contiene las soluciones de QDA normales y `cholesky.py` las que implementan el cholesky elegido.
 
 Este repositorio es la base para el trabajo práctico optativo de la materia Análisis Matemático para Inteligencia Artificial dictada en el marco de la Carrera de Especialización en Inteligencia Artificial de la Facultad de Ingeniería de UBA.
 
