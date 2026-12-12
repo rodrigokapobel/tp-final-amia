@@ -93,12 +93,12 @@ Los otros elementos de la diagonal se calculan de la misma manera, cambiando el 
 
 7. Comparar la performance de las 4 variantes de QDA implementadas hasta ahora (no Cholesky) ¿Qué se observa? A modo de opinión ¿Se condice con lo esperado?
 
-Habria esperado quizas que `EfficientQDA` fuera mas rapido que `FasterQDA`, pero no fue el caso. Para predecir, sobre test, `FasterQDA` fue mas rapido, con 0.053894 ms frente a los 0.079658 de `EfficientQDA`.
-Por que habria esperado que sea más rápido? Porque la operacion de `EfficientQDA` sobre las matrices evita calcular la matriz de $m \times m$ para cada feature $p$, que es el calculo del 2do producto matricial de $U^t \cdot \Sigma^{-1} \cdot U$ que tiene una complejidad $O(m^2 \times p)$ en `FasterQDA` frente a los $O(k \cdot m \cdot p)$ de `EfficientQDA`.
+`EfficientQDA` fué más rápido que `FasterQDA`, como era esperado.
+Por qué esperabamos que sea más rápido? Porque la operación de `EfficientQDA` sobre las matrices evita calcular la matriz de $m \times m$ para cada feature $p$, que es el calculo del 2do producto matricial de $U^t \cdot \Sigma^{-1} \cdot U$ que tiene una complejidad $O(m^2 \times p)$ en `FasterQDA` frente a los $O(k \cdot m \cdot p)$ de `EfficientQDA`, siendo $m$ >> a todos los otros parametros.
 
-Posiblemente al ser un $m$ relativamente chico, gana el hecho de que en el caso de `FasterQDA` se puede aprovechar multithreading y operaciones SIMD que no se pueden aprovechar con el producto elemento a elemento, y por eso `FasterQDA` es mas rapido en este caso.
+Esto no fué el caso todas las veces que lo corrimos (de hecho las conclusiones iban a ser diferentes porque en una ocasión el benchmark nos dio al reves). Entendemos que se puede deber a que al ser un $m$ >> a los otros parámetros pero sigue siendo relativamente chico en ordenes de magnitud a los que un problema real podría tener en cantidad de muestras, y termina ganando el hecho de que en el caso de `FasterQDA` se puede aprovechar multithreading y operaciones SIMD que no se pueden aprovechar con el producto elemento a elemento, y por eso `FasterQDA` puede ganar en algunas ocasiones.
 
-Donde sí fue mas eficiente `EfficientQDA` es en el consumo de memoria, con 0.060089 mb frente a los 0.109116 mb de `FasterQDA`.
+Donde sí también fué más eficiente `EfficientQDA` es en el consumo de memoria, con 0.060089 mb frente a los 0.109116 mb de `FasterQDA`.
 En este caso, entendemos que siempre lo será ya que `EfficientQDA` no calcula la matriz de $m \times m$ para cada feature $p$, lo que reduce el uso de memoria siempre que la cantidad de features sea mucho menor a la cantidad de muestras, que será lo usual.
 
 ## Cholesky
@@ -113,7 +113,7 @@ La descomposición/factorización de [Cholesky](https://en.wikipedia.org/wiki/Ch
 
 8. Si una matriz $A$ tiene fact. de Cholesky $A=LL^T$, expresar $A^{-1}$ en términos de $L$. ¿Cómo podría esto ser útil en la forma cuadrática de QDA?
 
-En principio esta operacion:
+En principio esta operación:
 
 ```
     y = L_inv @ unbiased_x
@@ -155,7 +155,7 @@ El $\frac{1}{2}$ que deberia mutliplicar el primer termino del logaritmo del pro
 
 $$
 \log(|\Sigma|) = \log(|L L^T|) =  \log(|L| \cdot |L^T|) = \log(|L|^2) = 2 \log(|L|) = 2 \log(\prod_i L_{ii}) = 2 \sum_i \log(L_{ii})
-$$ (Lo último es la propiedad de los logaritmos que en computación implica estabilidad numérica, pero en Cholesky 1 solo se realiza el producto aunque podria cambiarse y técnicamente seria mejor)
+$$ (Lo último es la propiedad de los logaritmos que en computación implica estabilidad numérica, pero en Cholesky 1 solo se realiza el producto aunque podría cambiarse y técnicamente seria mejor)
 
 Luego $\frac{1}{2} \times 2 \log(\prod_i L_{ii}) = \log(\prod_i L_{ii})$
 
@@ -181,7 +181,7 @@ Así que, `dtrtri` es más precisa numéricamente cuando se trata de calcular la
 No se ve una implementación de `QDA_Chol` claramente mejor que las demás. Lo que si pude observarse es aspectos donde una es peor que las otras:
 
 - `QDA_Chol1`: 0.230982	ms en tiempo de entrenamiento, frente a 0.18-0.20 ms de las demás (`QDA_Chol3` un poquito mejor que todas). Lo cual tiene sentido ya que la 1 calcula la inversa normal que tiene costo $O(p^3)$, mientras que la 2 no lo hace.
-Lo que me sorprendió es que `QDA_Chol3` esta al nivel de `QDA_Chol2`, cuando `QDA_Chol3` calcula la inversa de $L$ explicitamente. Lo que averigue en internet es que `dtrtri` es mas rápida que `LA.inv` porque:
+Lo que me sorprendió es que `QDA_Chol3` esta al nivel de `QDA_Chol2`, cuando `QDA_Chol3` calcula la inversa de $L$ explicitamente. Lo que averigue en internet es que `dtrtri` es más rápida que `LA.inv` porque:
 
 "skips LU factorization and performs roughly 6 times fewer floating-point operations (FLOPs), even though both share the same O(n³) asymptotic scaling."
 
