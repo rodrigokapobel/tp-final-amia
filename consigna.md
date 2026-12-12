@@ -161,11 +161,11 @@ Luego $\frac{1}{2} \times 2 \log(\prod_i L_{ii}) = \log(\prod_i L_{ii})$
 
 8. ¿Cuáles son las diferencias entre `QDA_Chol1`, `QDA_Chol2` y `QDA_Chol3`?
 
-QDA_Chol1 vs. QDA_Chol2: En fit son iguales, en predict:
+`QDA_Chol1` vs. `QDA_Chol2`: En fit son iguales, en predict:
 
 La 2 usa `solve_triangular` por lo que es menos costoso resolver la inversa de $L$, ya que en comparación con la solución normal que tiene complejidad $O(p^3)$ y esta función toma $O(p^2)$ aprovechando que $L$ es triangular inferior y puede sustituir hacia adelante o hacia atras.
 
-QDA_Chol2 vs. QDA_Chol3:
+`QDA_Chol2` vs. `QDA_Chol3`:
 
 La 3 usa `dtrtri` tiene costo $O(p^3)$ ya que es resolver la inversa de una triangular explicitamente, pero unicamente durante el fit, y luego no se usa durante el predict. Es decir el costo de calcular la inversa se paga una sola vezdurante el entrenamiento, en cambio en la 2 se calcula la inversa de $L$ en cada prediccion.
 Luego internet me indica que:
