@@ -73,7 +73,7 @@ $$diag(A \cdot B) = \sum_{cols} A \odot B^T = np.sum(A \odot B^T, axis=1)$$ es d
 $$np.sum(A^T \odot B, axis=0).T$$
 queda a preferencia del alumno cuál usar.
 
-Rta:
+Demostración:
 
 Para que el producto sea valido, las dimensiones tienen que ser compatibles. Si $A$ es de tamaño $n \times p$ y $B$ es de tamaño $p \times n$, entonces $A \odot B^T$ es de tamaño $n \times n$.
 
@@ -87,7 +87,7 @@ Por ejemplo para 11 (fila 1, columna 1, primer elemento de la diagonal):
 
 $$(A \cdot B)_{11} = \sum_{j=1}^{p} a_{1j} b_{j1} = a_{11} b_{11} + a_{12} b_{21} + ... + a_{1p} b_{p1}$$
 
-Los otros elementos de la diagonal se calculan de la misma manera, cambiando el i por un valor entre 2 y $n$ y puede verse que se obtendran los mismos resultados que en la suma de los productos de las columnas.
+Los otros elementos de la diagonal se calculan de la misma manera, cambiando el $i$ por un valor entre 2 y $n$ y puede verse que se obtendran los mismos resultados que en la suma de los productos de las columnas.
 
 6. Utilizar la propiedad antes demostrada para reimplementar la predicción del modelo `FasterQDA` de forma eficiente en un nuevo modelo `EfficientQDA`.
 
@@ -151,7 +151,7 @@ Luego, para predicir para una clase $c$ se toma la matriz $L^{-1}_c$ matriz se m
 
 Finalmente, se calcula el logaritmo del producto de la diagonal de $L^{-1}_c$ y se resta la mitad del resultado anterior (en el codigo la norma al cuadrado se calcula en este punto).
 
-El $\frac{1}{2}$ que deberia mutliplicar el primer termino del logaritmo del producto de la diagonal de $L^{-1}_c$ queda absorvido ya que:
+El $\frac{1}{2}$ que debería multiplicar el primer término del logaritmo del producto de la diagonal de $L^{-1}_c$ queda absorvido ya que:
 
 $$
 \log(|\Sigma|) = \log(|L L^T|) =  \log(|L| \cdot |L^T|) = \log(|L|^2) = 2 \log(|L|) = 2 \log(\prod_i L_{ii}) = 2 \sum_i \log(L_{ii})
