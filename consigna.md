@@ -167,7 +167,7 @@ La 2 usa `solve_triangular` por lo que es menos costoso resolver la inversa de $
 
 `QDA_Chol2` vs. `QDA_Chol3`:
 
-La 3 usa `dtrtri` tiene costo $O(p^3)$ ya que es resolver la inversa de una triangular explicitamente, pero unicamente durante el fit, y luego no se usa durante el predict. Es decir el costo de calcular la inversa se paga una sola vezdurante el entrenamiento, en cambio en la 2 se calcula la inversa de $L$ en cada prediccion.
+La 3 usa `dtrtri` tiene costo $O(p^3)$ ya que es resolver la inversa de una triangular explicitamente, pero unicamente durante el fit, y luego no se usa durante el predict. Es decir el costo de calcular la inversa se paga una sola vezdurante el entrenamiento, en cambio en la 2 se calcula la inversa de $L$ en cada predicción.
 Luego internet me indica que:
 
 • Use solve_triangular by default: If you want x = A⁻¹b, solving directly is faster (O(n²) vs. O(n³)) and avoids floating-point precision loss from matrix inversion.
