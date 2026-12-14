@@ -75,7 +75,9 @@ queda a preferencia del alumno cuál usar.
 
 Demostración:
 
-Para que el producto sea válido, las dimensiones tienen que ser compatibles. Si $A$ es de tamaño $n \times p$ y $B$ es de tamaño $p \times n$, entonces $A \odot B^T$ es de tamaño $n \times n$.
+Para que el producto sea válido, las dimensiones tienen que ser compatibles. Si $A$ es de tamaño $n \times p$, entoces $B$ es de tamaño $p \times n$. Luego $A \cdot B$ es de tamaño $n \times n$.
+
+Por otro lado, podemos desarrollar el producto elemento a elemento:
 
 $$ \sum_{cols} A \odot B^T = [a_{11}b_{11} + a_{12}b_{21} + ... + a_{1p}b_{p1}, a_{21}b_{12} + a_{22}b_{22} + ... + a_{2p}b_{p2}, ..., a_{n1}b_{1n} + a_{n2}b_{2n} + ... + a_{np}b_{pn}]$$
 
